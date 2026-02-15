@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 3%;
+  --foreground: 210 40% 98%;
+  --card: 0 0% 6%;
+  --card-foreground: 210 40% 98%;
+  --primary: 161 92% 48%;
+  --primary-foreground: 0 0% 4%;
+  --secondary: 0 0% 10%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 0 0% 13%;
+  --muted-foreground: 215 12% 68%;
+  --accent: 185 100% 44%;
+  --accent-foreground: 0 0% 4%;
+  --border: 0 0% 17%;
+  --input: 0 0% 20%;
+  --ring: 161 92% 48%;
+  --radius: 0.85rem;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-family: "Satoshi", "Avenir Next", "SF Pro Display", "Segoe UI", sans-serif;
+  min-height: 100vh;
+  background-color: #050505;
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(0, 255, 163, 0.07), transparent 20%),
+    linear-gradient(115deg, #050505 15%, #080808 55%, #040404 100%);
+}
+
+.font-mono {
+  font-family: "IBM Plex Mono", "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+
+.glow-ring {
+  box-shadow: 0 0 0 1px rgba(65, 255, 185, 0.2), 0 0 40px rgba(65, 255, 185, 0.12);
+}
+
+.soft-panel {
+  background: linear-gradient(140deg, rgba(16, 16, 16, 0.94), rgba(8, 8, 8, 0.9));
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.3); }
+  50% { box-shadow: 0 0 40px 0px rgba(16, 185, 129, 0.5); }
+}
+
+.animate-brain-pulse {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+.typing-cursor::after {
+  content: "▋";
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: cursor-blink 1s step-end infinite;
+  color: theme('colors.emerald.500');
+}
